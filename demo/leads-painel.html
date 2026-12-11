@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads · Pizzaria Forno da Vila</title>
+<style>
+:root{color-scheme:dark;--ink:#eceaf6;--muted:#a3a0bd;--a:#8b5cf6;--c:#22d3ee;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.11)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(900px 520px at 90% -8%,rgba(34,211,238,.22),transparent 62%),radial-gradient(800px 600px at -8% 8%,rgba(139,92,246,.3),transparent 60%),#07070d;background-attachment:fixed;min-height:100vh;overflow-x:clip}
+.orb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.orb i{position:absolute;top:30%;left:50%;border:1px solid rgba(139,92,246,.2);border-radius:50%;translate:-50% -50%;animation:gira 60s linear infinite}
+.orb i::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c)}
+@keyframes gira{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.orb i{animation:none}}
+.shell{width:min(100% - 24px,1180px);margin-inline:auto}
+header{padding:22px 0 6px}
+.brand{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-weight:800;font-size:.84rem}
+h1{margin:14px 0 4px;font-size:clamp(1.9rem,6.5vw,3rem);line-height:1.05;letter-spacing:-.04em}
+h1 span{background:linear-gradient(95deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{color:var(--muted);margin:0;max-width:68ch;font-size:.95rem}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:16px 0 10px}
+.ph{border:1px solid var(--line);background:var(--glass);border-radius:16px;padding:10px 12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:64px;backdrop-filter:blur(12px)}
+.ph b{display:block;font-size:1.5rem;line-height:1.1}.ph small{font-size:.78rem;color:var(--muted);font-weight:700}
+.ph[aria-pressed=true]{background:linear-gradient(135deg,var(--a),var(--c));border-color:transparent}.ph[aria-pressed=true] small{color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+.tab{min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--glass);font:inherit;font-weight:750;font-size:.85rem;color:var(--ink);padding:8px 13px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:#07070d}
+.bar{display:grid;gap:8px;margin-bottom:12px}.bar p{margin:0;color:var(--muted);font-size:.86rem}
+input[type=search],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px}
+input[type=search]{padding:11px 14px}textarea{min-height:110px;padding:10px;resize:vertical}
+.grid{display:grid;gap:13px;padding-bottom:70px}
+.card{display:flex;flex-direction:column;gap:9px;padding:17px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card.won{border-color:#22c55e}.card.hot{border-color:var(--c);box-shadow:0 0 26px rgba(34,211,238,.22)}.card.off{opacity:.5}
+.head{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:.9rem;background:linear-gradient(135deg,var(--a),var(--c))}
+.who{flex:1}.who h3{margin:0;font-size:1rem;overflow-wrap:anywhere}.who small{color:var(--muted);font-size:.78rem}
+.nota{flex:none;font-weight:900;border-radius:10px;padding:4px 10px;font-size:.85rem;background:rgba(255,255,255,.1)}.nota.A{background:rgba(34,197,94,.2);color:#86efac}
+.tags{display:flex;flex-wrap:wrap;gap:5px}.tag{font-size:.72rem;font-weight:750;border-radius:9px;padding:4px 8px;background:rgba(255,255,255,.09)}.tag.alert{background:rgba(239,68,68,.2);color:#fca5a5}
+.fact{margin:0;border-left:3px solid var(--c);border-radius:8px;padding:4px 10px;font-size:.83rem;color:var(--muted);overflow-wrap:anywhere}
+.fact b{color:var(--ink)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.act{display:grid;place-items:center;min-height:44px;border-radius:13px;font:inherit;font-size:.82rem;font-weight:800;text-decoration:none;text-align:center;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;padding:4px}
+.act.ig{grid-column:1/-1;min-height:50px;font-size:.92rem;background:linear-gradient(135deg,#e1306c,#8b5cf6);border:0}
+.act.wa{background:linear-gradient(135deg,#15803d,#22c55e);border:0}.act.send{grid-column:1/-1;background:linear-gradient(135deg,#7c3aed,#0891b2);border:0}
+.st{display:flex;flex-wrap:wrap;gap:5px}
+.sb{min-height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;font:inherit;font-size:.73rem;font-weight:750;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.sb[aria-pressed=true]{background:var(--ink);color:#07070d}
+details.resp{border:1px dashed var(--line);border-radius:14px;padding:0 12px}details.resp summary{cursor:pointer;font-weight:800;font-size:.84rem;padding:10px 0}
+details.resp textarea{min-height:70px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:16px;translate:-50% 0;background:var(--ink);color:#07070d;font-weight:700;border-radius:12px;padding:10px 14px;font-size:.88rem;width:max-content;max-width:calc(100% - 24px);z-index:5}
+.toast:empty{display:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:1fr 280px;align-items:end}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="orb"><i style="width:700px;height:700px"></i><i style="width:1050px;height:1050px;animation-duration:95s"></i></div>
+<header class="shell">
+<span class="brand">🕵️ espião de leads · Comandante de IA</span>
+<h1>Leads <span>qualificados</span> · Pizzaria Forno da Vila</h1>
+<p class="intro">Pizzaria de exemplo · delivery e pizza pra eventos. Segue a ordem dos números: toca em <b>📸 Copiar e abrir Direct</b>, cola (Ctrl + V), envia e marca <b>✅ Enviei</b>. Quando a pessoa responder, usa <b>💬 Respondeu?</b> no cartão e cola no Comandante: o atendente escreve a próxima mensagem.</p>
+<div class="pipe" id="pipe"></div>
+</header>
+<main class="shell">
+<div class="tabs" id="tabs"></div>
+<div class="bar"><p id="note"></p><label><input type="search" id="q" placeholder="Buscar @, nome ou assunto" aria-label="Buscar lead"></label></div>
+<div class="grid" id="grid"></div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="data">[{"n":1,"id":"L001-exemplo.ana.condominio","u":"exemplo.ana.condominio","nome":"Ana (exemplo)","nota":"A","seg":"Síndica organizando festa","cid":"Vila Nova","f":640,"sinal":"Perguntou no grupo do bairro quem faz pizza pra 40 pessoas no sábado","gosta":"Posta eventos do condomínio e o cachorro dela","msg":"Vi que tu tá procurando pizza pra 40 pessoas no sábado! A gente faz rodízio em casa aqui na Vila Nova e ainda tem horário livre nesse dia. É festa de fim de ano do condomínio?","prova":"https://www.instagram.com/","wa":""},{"n":2,"id":"L002-exemplo.studio.pilates","u":"exemplo.studio.pilates","nome":"Studio Pilates (exemplo)","nota":"A","seg":"Empresa com equipe","cid":"Vila Nova","f":2100,"sinal":"Postou que vai fazer confraternização da equipe e pediu sugestão de comida","gosta":"Bastidores das aulas e comemorações com as alunas","msg":"Vi que vocês tão planejando a confraternização da equipe! Fazemos pizza em tamanho festa com entrega no horário certo, aqui pertinho. Quantas pessoas vão ser?","prova":"https://www.instagram.com/","wa":""},{"n":3,"id":"L003-exemplo.leo.games","u":"exemplo.leo.games","nome":"Léo (exemplo)","nota":"A","seg":"Morador do bairro","cid":"Vila Nova","f":380,"sinal":"Reclamou que a pizza chegou fria pela segunda vez no app","gosta":"Futebol e noite de jogo com os amigos","msg":"Vi teu post da pizza que chegou fria, que raiva! A gente entrega aqui na Vila Nova em até 35 minutos, saindo direto do forno. Sexta tem jogo com a galera de novo?","prova":"https://www.instagram.com/","wa":""},{"n":4,"id":"L004-exemplo.casa.aniversarios","u":"exemplo.casa.aniversarios","nome":"Casa de festas (exemplo)","nota":"A","seg":"Salão de festas","cid":"Centro","f":5200,"sinal":"Comentou em concorrente: 'vocês atendem evento de 100 pessoas?'","gosta":"Fotos de festas infantis e mesas montadas","msg":"Vi tua pergunta sobre evento de 100 pessoas. A gente atende salão com forno móvel e equipe, sem atraso. Vocês já têm parceiro fixo de pizza pros eventos?","prova":"https://www.instagram.com/","wa":""},{"n":5,"id":"L005-exemplo.bia.mae","u":"exemplo.bia.mae","nome":"Bia (exemplo)","nota":"B","seg":"Mãe que posta receitas","cid":"Vila Nova","f":1300,"sinal":"Posta toda sexta 'hoje é dia de pizza' com a família","gosta":"Receitas fáceis, filhos e sexta em família","msg":"Amei a tradição da pizza de sexta aí na tua casa! Temos combo família com refri pra quem quer folga da cozinha. Qual o sabor que não pode faltar aí?","prova":"","wa":""},{"n":6,"id":"L006-exemplo.cowork.vila","u":"exemplo.cowork.vila","nome":"Cowork (exemplo)","nota":"B","seg":"Coworking","cid":"Vila Nova","f":900,"sinal":"Faz happy hour mensal com os membros","gosta":"Eventos de networking e cafés","msg":"Vi que o happy hour de vocês é todo mês! Fazemos pizza em fatia pra evento, fácil de servir em pé. Quando é o próximo?","prova":"","wa":""}]</script>
+<script>
+{
+const leads=JSON.parse(document.getElementById("data").textContent),K="cmd-leads-leads-pizzaria-forno-da-vila";
+const ST=[["a_enviar","⏳ A enviar"],["enviado","📤 Enviei"],["respondeu","💬 Respondeu"],["negociando","🤝 Negociando"],["fechou","✅ Fechou"],["sem_interesse","⛔ Sem interesse"]];
+const STN=Object.fromEntries(ST);
+const TABS=[["all","Todos",()=>true],["A","🔥 Nota A",l=>l.nota==="A"],["B","Nota B",l=>l.nota!=="A"]];
+const fmt=new Intl.NumberFormat("pt-BR"),$=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")}catch{return{}}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const state=read(K+"-st"),drafts=read(K+"-msg"),byId=Object.fromEntries(leads.map(l=>[l.id,l]));
+let tab="all",fase=null;
+const st=l=>state[l.id]?.s||"a_enviar";
+function toast(t){$("#toast").textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").textContent="",3400)}
+async function copia(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok}}
+function setStatus(l,s){if(st(l)===s)return;state[l.id]={s,t:Date.now()};write(K+"-st",state);render();toast(STN[s]+" · @"+l.u)}
+function card(l){
+ const s=st(l),t=state[l.id]?.t,tags=[];
+ if(l.seg)tags.push('<span class="tag">'+esc(l.seg)+'</span>');
+ if(l.cid)tags.push('<span class="tag">📍 '+esc(l.cid)+'</span>');
+ if(s==="enviado"&&t&&Date.now()-t>3*864e5)tags.push('<span class="tag alert">⏰ 3 dias sem resposta</span>');
+ const second=l.wa?'<a class="act wa" href="https://wa.me/'+esc(l.wa)+'" target="_blank" rel="noopener">💬 WhatsApp</a>':'<a class="act" href="https://www.instagram.com/'+esc(l.u)+'/" target="_blank" rel="noopener">👤 Perfil</a>';
+ const proof=l.prova?'<a class="act" href="'+esc(l.prova)+'" target="_blank" rel="noopener">👁 Ver prova</a>':'';
+ const cls=s==="fechou"?"won":s==="respondeu"||s==="negociando"?"hot":s==="sem_interesse"?"off":"";
+ return '<article class="card '+cls+'"><div class="head"><span class="num">'+l.n+'</span><div class="who"><h3>@'+esc(l.u)+'</h3><small>'+esc(l.nome)+(l.f?' · '+fmt.format(l.f)+' seg.':'')+'</small></div><span class="nota '+esc(l.nota)+'">'+esc(l.nota)+'</span></div>'
+ +'<div class="tags">'+tags.join("")+'</div>'
+ +'<p class="fact"><b>Sinal:</b> '+esc(l.sinal)+(l.gosta?'<br><b>Gosta de:</b> '+esc(l.gosta):'')+'</p>'
+ +'<textarea data-id="'+l.id+'" aria-label="Mensagem para @'+esc(l.u)+'">'+esc(drafts[l.id]??l.msg)+'</textarea>'
+ +'<div class="acts"><a class="act ig" href="https://ig.me/m/'+esc(l.u)+'" target="_blank" rel="noopener" data-cp="'+l.id+'">📸 Copiar e abrir Direct</a>'+second+proof
+ +(s==="a_enviar"?'<button class="act send" data-s="enviado" data-l="'+l.id+'">✅ Enviei</button>':'')+'</div>'
+ +'<details class="resp"><summary>💬 Respondeu? Leva pro atendente</summary><textarea data-r="'+l.id+'" placeholder="Cola aqui o que a pessoa respondeu" aria-label="Resposta de @'+esc(l.u)+'"></textarea><button class="act send" data-at="'+l.id+'">📋 Copiar pro Comandante</button></details>'
+ +'<div class="st" role="group" aria-label="Fase">'+ST.map(([k,n])=>'<button class="sb" data-s="'+k+'" data-l="'+l.id+'" aria-pressed="'+(k===s)+'">'+n+'</button>').join("")+'</div></article>';
+}
+function render(){
+ const pool=leads.filter(TABS.find(x=>x[0]===tab)[2]);
+ $("#pipe").innerHTML=ST.map(([k,n])=>'<button class="ph" data-f="'+k+'" aria-pressed="'+(fase===k)+'"><b>'+pool.filter(l=>st(l)===k).length+'</b><small>'+n+'</small></button>').join("");
+ $("#tabs").innerHTML=TABS.map(([k,n,fn])=>'<button class="tab" data-t="'+k+'" aria-pressed="'+(tab===k)+'">'+n+' ('+leads.filter(fn).length+')</button>').join("");
+ const q=$("#q").value.toLowerCase().replace(/^@/,"").trim();
+ const v=pool.filter(l=>(!fase||st(l)===fase)&&(!q||(l.u+" "+l.nome+" "+l.seg+" "+l.sinal).toLowerCase().includes(q)));
+ const next=leads.find(l=>st(l)==="a_enviar");
+ $("#note").textContent=v.length+" na tela"+(fase?" · filtro: "+STN[fase]:"")+(next?" · próximo: nº "+next.n+" @"+next.u:" · todos enviados 🎉");
+ $("#grid").innerHTML=v.map(card).join("")||"<p>Nenhum lead nesta combinação.</p>";
+}
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;fase=null;render();return}
+ const f=e.target.closest("[data-f]");if(f){fase=fase===f.dataset.f?null:f.dataset.f;render();return}
+ const b=e.target.closest("[data-s]");if(b){setStatus(byId[b.dataset.l],b.dataset.s);return}
+ const a=e.target.closest("[data-at]");
+ if(a){const l=byId[a.dataset.at],r=document.querySelector('textarea[data-r="'+l.id+'"]').value.trim();if(!r){toast("Cola primeiro o que a pessoa respondeu.");return}
+  const msg=document.querySelector('textarea[data-id="'+l.id+'"]').value;
+  const p="Atendente, o lead @"+l.u+" respondeu. Escreve a próxima mensagem.\n\nSinal que achamos: "+l.sinal+"\nDo que gosta: "+(l.gosta||"-")+"\nMinha primeira mensagem: "+msg+"\n\nO que a pessoa respondeu: "+r;
+  if(await copia(p)){setStatus(l,st(l)==="negociando"?"negociando":"respondeu");toast("Copiado. Cola (Ctrl + V) na conversa do Comandante.")}else toast("Não deu pra copiar: seleciona o texto à mão.");return}
+ const c=e.target.closest("[data-cp]");
+ if(c){const ta=document.querySelector('textarea[data-id="'+c.dataset.cp+'"]');toast(await copia(ta.value)?"Mensagem copiada. Cola no Direct, envia e marca Enviei.":"Copia o texto do cartão e cola no Direct.")}
+});
+$("#q").addEventListener("input",render);
+$("#grid").addEventListener("input",e=>{const t=e.target;if(t.dataset.id){drafts[t.dataset.id]=t.value;write(K+"-msg",drafts)}});
+render();
+}
+</script>
+</body>
+</html>
